@@ -22,6 +22,7 @@ skip-check:
   - CKV2_AWS_62 # event notifications
   # Dev load balancer: HTTP is allowed until a certificate_arn is set, then HTTP redirects to HTTPS on TLS 1.2+
   - CKV_AWS_260
+  - CKV_AWS_2
   - CKV_AWS_103
   - CKV_AWS_378 # ALB to task traffic stays inside the VPC on HTTP
   - CKV2_AWS_20

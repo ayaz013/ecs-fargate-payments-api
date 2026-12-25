@@ -22,6 +22,12 @@ variable "vpc_cidr" {
   default     = "10.20.0.0/16"
 }
 
+variable "availability_zones" {
+  description = "Availability zones for the VPC subnets (must belong to var.region)"
+  type        = list(string)
+  default     = ["ap-south-1a", "ap-south-1b"]
+}
+
 variable "image_tag" {
   description = "Container image tag to deploy (the deploy workflow passes the git SHA)"
   type        = string

@@ -9,13 +9,12 @@ variable "cidr_block" {
   default     = "10.20.0.0/16"
 }
 
-variable "az_count" {
-  description = "Number of availability zones (the ALB needs at least 2)"
-  type        = number
-  default     = 2
+variable "availability_zones" {
+  description = "Availability zones to use, pinned so the network never changes when AWS adds a zone (the ALB needs at least 2)"
+  type        = list(string)
   validation {
-    condition     = var.az_count >= 2 && var.az_count <= 3
-    error_message = "az_count must be 2 or 3."
+    condition     = length(var.availability_zones) >= 2 && length(var.availability_zones) <= 3
+    error_message = "Give 2 or 3 availability zones."
   }
 }
 
