@@ -1,0 +1,40 @@
+# Checkov runs in CI on every push. These checks are skipped on purpose for a low-cost dev
+# environment. Each one is listed in the README under "Hardening for production".
+framework:
+  - terraform
+  - kubernetes
+  - dockerfile
+  - github_actions
+skip-path:
+  - app/.venv
+  - .terraform
+skip-check:
+  # Cost: customer-managed KMS keys (about USD 1/month each); AWS-managed encryption is on everywhere
+  - CKV_AWS_119 # DynamoDB lock table CMK
+  - CKV_AWS_136 # ECR CMK
+  - CKV_AWS_145 # S3 state bucket CMK
+  - CKV_AWS_158 # CloudWatch log groups CMK
+  # Cost: dev keeps logs 14 days, not 1 year
+  - CKV_AWS_338
+  # Cost/scope: S3 state bucket extras (versioning, encryption, TLS-only and public access block are on)
+  - CKV_AWS_18 # access logging
+  - CKV_AWS_144 # cross-region replication
+  - CKV2_AWS_62 # event notifications
+  # Dev load balancer: HTTP is allowed until a certificate_arn is set, then HTTP redirects to HTTPS on TLS 1.2+
+  - CKV_AWS_260
+  - CKV_AWS_103
+  - CKV_AWS_378 # ALB to task traffic stays inside the VPC on HTTP
+  - CKV2_AWS_20
+  - CKV_AWS_150 # deletion protection off so the stack can be destroyed
+  - CKV_AWS_91 # ALB access logs (extra S3 bucket)
+  - CKV2_AWS_28 # WAF (about USD 5+/month)
+  # Deploy role uses service-level wildcards; IAM actions are limited to roles named payments-api-*
+  - CKV_AWS_107
+  - CKV_AWS_109
+  - CKV_AWS_111
+  - CKV_AWS_356
+  # Kubernetes image is set by kustomize at deploy time
+  - CKV_K8S_14
+  - CKV_K8S_43
+  # The destroy workflow needs a typed confirmation input
+  - CKV_GHA_7

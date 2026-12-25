@@ -1,0 +1,7 @@
+# Copy to backend.hcl and fill in from the bootstrap outputs:
+#   terraform -chdir=infra/bootstrap output
+bucket         = "payments-api-tfstate-<account-id>"
+key            = "envs/dev/terraform.tfstate"
+region         = "ap-south-1"
+dynamodb_table = "payments-api-tflock"
+encrypt        = true
